@@ -2,20 +2,8 @@
 {
     public class FileInformationTypeSize
     {
-        public int FileSizeCompressedTypeSize
-        {
-            get
-            {
-                return sizeof(long);
-            }
-        }
+        public const int FileSizeCompressedTypeSize = sizeof(long);
 
-        public int FileSizeUncompressedTypeSize
-        {
-            get
-            {
-                return sizeof(long);
-            }
-        }
+        public const int FileSizeUncompressedTypeSize = sizeof(long);
     }
 }
