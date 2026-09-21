@@ -2,48 +2,22 @@
 {
     public class MetaInformation
     {
-        public MetaInformation(DateTime creationDate, ICompression compress, uint fileAmount, long filesSizeUncompressed)
+        public MetaInformation(DateTime creationDate, ICompression compression, uint fileAmount, long filesSizeUncompressed)
         {
             this.CreationDate = creationDate;
-            this.Compress = compress;
+            this.Compress = compression;
             this.FileAmount = fileAmount;
             this.FilesSizeUncompressed = filesSizeUncompressed;
-
-            switch (compress)
-            {
-                case NoCompress:
-                    this.CompressType = 0;
-                    break;
-
-                case RleCompress:
-                    this.CompressType = 1;
-                    break;
-
-                default:
-                    throw new ArgumentException("compress type does not exist here");
-            }
+            this.SetCompressionType(compression);
         }
 
-        public MetaInformation(DateTime creationDate, uint compressType, uint fileAmount, long filesSizeUncompressed)
+        public MetaInformation(DateTime creationDate, uint compressionType, uint fileAmount, long filesSizeUncompressed)
         {
             this.CreationDate = creationDate;
-            this.CompressType = compressType;
+            this.CompressType = compressionType;
             this.FileAmount = fileAmount;
             this.FilesSizeUncompressed = filesSizeUncompressed;
-
-            switch (compressType)
-            {
-                case 0:
-                    this.Compress = new NoCompress();
-                    break;
-
-                case 1:
-                    this.Compress = new RleCompress();
-                    break;
-
-                default:
-                    throw new ArgumentException("compress type does not exist here");
-            }
+            this.SetCompression(compressionType);
         }
 
         public DateTime CreationDate
@@ -89,6 +63,40 @@
         public void AddFileSizeUncompressed(long addedFileSizeUncompressed)
         {
             this.FilesSizeUncompressed += addedFileSizeUncompressed;
+        }
+
+        private void SetCompressionType(ICompression compression)
+        {
+            switch (compression)
+            {
+                case NoCompress:
+                    this.CompressType = 0;
+                    break;
+
+                case RleCompress:
+                    this.CompressType = 1;
+                    break;
+
+                default:
+                    throw new ArgumentException("compression does not exist here");
+            }
+        }
+
+        private void SetCompression(uint compressionType)
+        {
+            switch (compressionType)
+            {
+                case 0:
+                    this.Compress = new NoCompress();
+                    break;
+
+                case 1:
+                    this.Compress = new RleCompress();
+                    break;
+
+                default:
+                    throw new ArgumentException("compression type does not exist here");
+            }
         }
     }
 }
