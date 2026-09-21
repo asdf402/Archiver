@@ -4,13 +4,6 @@
 
     public class ArchiveReader
     {
-        private MetaInformationPositions metaInformationPositions;
-
-        public ArchiveReader()
-        {
-            this.metaInformationPositions = new MetaInformationPositions();
-        }
-
         public FileInformation ReadFileInformation(BinaryReader reader)
         {
             long fileSizeCompressed = reader.ReadInt64();
@@ -28,10 +21,8 @@
 
         public FileInformation ReadFileInformationWithoutUncompressed(BinaryReader reader)
         {
-            FileInformationTypeSize fileInformationTypeSize = new FileInformationTypeSize();
-
             long fileSizeCompressed = reader.ReadInt64();
-            reader.BaseStream.Position += fileInformationTypeSize.FileSizeUncompressedTypeSize;
+            reader.BaseStream.Position += FileInformationTypeSize.FileSizeUncompressedTypeSize;
             int fileNameLength = reader.ReadInt32();
 
             byte[] fileNameByte = reader.ReadBytes(fileNameLength);
@@ -54,13 +45,11 @@
 
         public string ReadArchiveHeader(BinaryReader reader)
         {
-            ArchiveInformation archiveInformation = new ArchiveInformation();
-
             long oldPosition = reader.BaseStream.Position;
 
-            reader.BaseStream.Position = this.metaInformationPositions.ArchiveHeaderPosition;
+            reader.BaseStream.Position = ArchiveInformation.ArchiveHeaderPosition;
 
-            byte[] archiveHeaderBytes = reader.ReadBytes(archiveInformation.ArchiveIdentifierLength);
+            byte[] archiveHeaderBytes = reader.ReadBytes(ArchiveInformation.ArchiveIdentifierLength);
             string archiveHeader = Encoding.UTF8.GetString(archiveHeaderBytes);
 
             reader.BaseStream.Position = oldPosition;
@@ -72,7 +61,7 @@
         {
             long oldPosition = reader.BaseStream.Position;
 
-            reader.BaseStream.Position = this.metaInformationPositions.CompressTypeFilePosition;
+            reader.BaseStream.Position = MetaInformationPositions.CompressTypeFilePosition;
             uint compressType = reader.ReadUInt32();
 
             reader.BaseStream.Position = oldPosition;
@@ -84,7 +73,7 @@
         {
             long oldPosition = reader.BaseStream.Position;
 
-            reader.BaseStream.Position = this.metaInformationPositions.CreationDateFilePosition;
+            reader.BaseStream.Position = MetaInformationPositions.CreationDateFilePosition;
             long creationDateTicks = reader.ReadInt64();
 
             reader.BaseStream.Position = oldPosition;
@@ -96,7 +85,7 @@
         {
             long oldPosition = reader.BaseStream.Position;
 
-            reader.BaseStream.Position = this.metaInformationPositions.FileAmountFilePosition;
+            reader.BaseStream.Position = MetaInformationPositions.FileAmountFilePosition;
             uint fileAmount = reader.ReadUInt32();
 
             reader.BaseStream.Position = oldPosition;
@@ -108,7 +97,7 @@
         {
             long oldPosition = reader.BaseStream.Position;
 
-            reader.BaseStream.Position = this.metaInformationPositions.FilesSizeUncompressedFilePosition;
+            reader.BaseStream.Position = MetaInformationPositions.FilesSizeUncompressedFilePosition;
             long fileSizeUncompressed = reader.ReadInt64();
 
             reader.BaseStream.Position = oldPosition;
