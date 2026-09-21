@@ -4,21 +4,17 @@
 
     public class ArchiveInformation
     {
-        private readonly string archiveIdentifier = "ARCHIVE";
+        public const string ArchiveIdentifier = "ARCHIVE";
 
-        public byte[] ArchiveIdentifier
+        public const int ArchiveHeaderPosition = 0;
+
+        public static readonly int ArchiveIdentifierLength = Encoding.UTF8.GetByteCount(ArchiveIdentifier);
+
+        public byte[] ArchiveIdentifierBytes
         {
             get
             {
-                return Encoding.UTF8.GetBytes(this.archiveIdentifier);
-            }
-        }
-
-        public int ArchiveIdentifierLength
-        {
-            get
-            {
-                return Encoding.UTF8.GetByteCount(this.archiveIdentifier);
+                return Encoding.UTF8.GetBytes(ArchiveIdentifier);
             }
         }
     }
