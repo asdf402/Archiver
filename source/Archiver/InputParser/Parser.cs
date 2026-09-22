@@ -1,6 +1,7 @@
 ﻿namespace Archiver
 {
     using Archiver.Commands;
+    using Archiver.Commands.DataObjects;
 
     public class Parser
     {

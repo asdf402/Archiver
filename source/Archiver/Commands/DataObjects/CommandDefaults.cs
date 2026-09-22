@@ -1,4 +1,4 @@
-﻿namespace Archiver.Commands
+﻿namespace Archiver.Commands.DataObjects
 {
     public class CommandDefaults
     {

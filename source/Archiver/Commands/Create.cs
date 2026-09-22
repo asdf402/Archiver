@@ -25,7 +25,7 @@
                 return new Result(true, ConsoleErrorOutput.WriteCouldNotOpenDestination, parsedArguments.Destination);
             }
 
-            return append.AppendFiles(parsedArguments, metaInformation, new MetaInformationPositions().EndOfMetaInformation);
+            return append.AppendFiles(parsedArguments, metaInformation, MetaInformationPositions.EndOfMetaInformation);
         }
     }
 }

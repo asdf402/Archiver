@@ -1,5 +1,5 @@
 ﻿using Archiver;
-using Archiver.Commands;
+using Archiver.Commands.DataObjects;
 
 namespace UnitTests.ValidatorTests
 {

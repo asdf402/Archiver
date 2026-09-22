@@ -2,6 +2,7 @@
 {
     using Archiver;
     using Archiver.Commands;
+    using Archiver.Commands.DataObjects;
 
     public class ParserTests
     {

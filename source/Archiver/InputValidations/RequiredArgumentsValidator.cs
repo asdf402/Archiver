@@ -1,6 +1,6 @@
 ﻿namespace Archiver
 {
-    using Archiver.Commands;
+    using Archiver.Commands.DataObjects;
 
     public class RequiredArgumentsValidator : IValidator
     {
