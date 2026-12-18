@@ -1,4 +1,6 @@
-﻿namespace Archiver
+﻿using System.Text;
+
+namespace Archiver
 {
     public class ArchiveWriter
     {
@@ -28,7 +30,7 @@
             writer.Write(fileInformation.FileSizeCompressed);
             writer.Write(fileInformation.FileSizeUncompressed);
             writer.Write(fileInformation.FileNameSize);
-            writer.Write(fileInformation.FileName);
+            writer.Write(Encoding.UTF8.GetBytes(fileInformation.FileName));
         }
 
         public void WriteArchiveHeader(BinaryWriter writer, byte[] archiveIdentifier)
