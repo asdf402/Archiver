@@ -1,5 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands.DataObjects
 {
+    using Archiver.Compressions;
+
     public class MetaInformation
     {
         public MetaInformation(DateTime creationDate, ICompression compression, uint fileAmount, long filesSizeUncompressed)
@@ -26,7 +28,7 @@
             private set;
         }
 
-        public ICompression Compress
+        public ICompression? Compress
         {
             get;
             private set;

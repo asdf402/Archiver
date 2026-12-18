@@ -1,10 +1,14 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.Commands.ReadAndWriteHelper;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class Info : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)
         {
-            MetaInformationPositions metaInformationPositions = new MetaInformationPositions();
             ArchiveReader archiveReader = new ArchiveReader();
             MetaInformation metaInformation;
             FileInformation fileInformation;
@@ -21,7 +25,7 @@
                     ConsoleNormalOutput.WriteMetaInformation(metaInformation);
                     ConsoleNormalOutput.WriteEmptyLine();
 
-                    binaryReader.BaseStream.Position = metaInformationPositions.EndOfMetaInformation;
+                    binaryReader.BaseStream.Position = MetaInformationPositions.EndOfMetaInformation;
 
                     for (uint fileCounter = 0; fileCounter < metaInformation.FileAmount; fileCounter++)
                     {

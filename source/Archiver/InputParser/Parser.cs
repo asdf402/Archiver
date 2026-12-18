@@ -1,7 +1,10 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputParser
 {
     using Archiver.Commands;
     using Archiver.Commands.DataObjects;
+    using Archiver.Compressions;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
 
     public class Parser
     {

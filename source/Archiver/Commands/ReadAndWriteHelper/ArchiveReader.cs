@@ -1,6 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands.ReadAndWriteHelper
 {
     using System.Text;
+    using Archiver.Commands.DataObjects;
 
     public class ArchiveReader
     {

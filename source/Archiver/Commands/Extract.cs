@@ -1,20 +1,22 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.Commands.ReadAndWriteHelper;
+    using Archiver.Compressions;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class Extract : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)
         {
-            MetaInformation metaInformation;
-            FileInformation fileInformation;
-
-            MetaInformationPositions metaInformationPositions = new MetaInformationPositions();
-            ArchiveReader archiveReader = new ArchiveReader();
-
             try
             {
                 FileStream source = new FileStream(parsedArguments.Source, FileMode.Open);
                 using (BinaryReader binaryReader = new BinaryReader(source))
                 {
+                    ArchiveReader archiveReader = new ArchiveReader();
+                    MetaInformation metaInformation;
                     try
                     {
                         metaInformation = archiveReader.ReadAllMetaInformation(binaryReader);
@@ -28,10 +30,11 @@
                     }
 
                     this.CreateDirectories(parsedArguments.Destination);
-                    binaryReader.BaseStream.Position = metaInformationPositions.EndOfMetaInformation;
+                    binaryReader.BaseStream.Position = MetaInformationPositions.EndOfMetaInformation;
 
                     for (int count = 0; count < metaInformation.FileAmount; count++)
                     {
+                        FileInformation fileInformation;
                         try
                         {
                             fileInformation = archiveReader.ReadFileInformation(binaryReader);

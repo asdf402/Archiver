@@ -1,4 +1,6 @@
-﻿namespace Archiver.Commands
+﻿using Archiver.InputParser.DataObjects;
+
+namespace Archiver.Commands
 {
     public class None : ICommand
     {

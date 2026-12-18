@@ -1,8 +1,10 @@
 ﻿namespace UnitTests.InputParserTests
 {
-    using Archiver;
     using Archiver.Commands;
     using Archiver.Commands.DataObjects;
+    using Archiver.Compressions;
+    using Archiver.InputParser;
+    using Archiver.InputParser.DataObjects;
 
     public class ParserTests
     {

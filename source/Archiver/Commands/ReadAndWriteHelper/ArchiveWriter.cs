@@ -1,5 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands.ReadAndWriteHelper
 {
+    using Archiver.Commands.DataObjects;
+
     public class ArchiveWriter
     {
         public void WriteChangedMetaInformation(BinaryWriter writer, long filesSizeUncompressedSum, uint fileAmount)

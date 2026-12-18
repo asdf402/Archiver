@@ -1,7 +1,11 @@
-﻿using System.Text;
-
-namespace Archiver.Tests
+﻿namespace UnitTests.CommandTests
 {
+    using Archiver;
+    using Archiver.Commands;
+    using Archiver.InputParser;
+    using Archiver.InputParser.DataObjects;
+    using System.Text;
+
     public class InfoTests
     {
         [Fact]

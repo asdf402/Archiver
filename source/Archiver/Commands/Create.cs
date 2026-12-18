@@ -1,5 +1,10 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.Commands.ReadAndWriteHelper;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class Create : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)

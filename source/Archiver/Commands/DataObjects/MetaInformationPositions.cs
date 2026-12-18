@@ -1,8 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands.DataObjects
 {
     public class MetaInformationPositions
     {
-
         public const int StartOfMetaInformation = 7;
 
         public const int CompressTypeFilePosition = 7;

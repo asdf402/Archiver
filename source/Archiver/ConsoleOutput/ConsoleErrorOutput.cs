@@ -1,4 +1,4 @@
-﻿namespace Archiver
+﻿namespace Archiver.ConsoleOutput
 {
     public static class ConsoleErrorOutput
     {

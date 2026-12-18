@@ -1,6 +1,9 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputValidations
 {
+    using Archiver.Commands;
     using Archiver.Commands.DataObjects;
+    using Archiver.Compressions;
+    using Archiver.InputParser.DataObjects;
 
     public class RequiredArgumentsValidator : IValidator
     {

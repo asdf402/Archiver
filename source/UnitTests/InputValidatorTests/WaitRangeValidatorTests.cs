@@ -1,8 +1,9 @@
-﻿using Archiver;
-using Archiver.Commands.DataObjects;
-
-namespace UnitTests.ValidatorTests
+﻿namespace UsnitTests.InputValidatorTests
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.InputParser.DataObjects;
+    using Archiver.InputValidations;
+
     public class WaitRangeValidatorTests
     {
         private WaitRangeValidator waitRangeValidator;
