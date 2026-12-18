@@ -1,8 +1,8 @@
-﻿using Archiver.ConsoleOutput;
-using Archiver.InputParser.DataObjects;
-
-namespace Archiver.Commands
+﻿namespace Archiver.Commands
 {
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class Invoker
     {
         private ICommand? command;

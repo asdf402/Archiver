@@ -1,7 +1,7 @@
-﻿using Archiver.Compressions;
-
-namespace Archiver.Commands.DataObjects
+﻿namespace Archiver.Commands.DataObjects
 {
+    using Archiver.Compressions;
+
     public class CommandDefaults
     {
         public byte RetryAmount

@@ -1,8 +1,8 @@
-﻿
-namespace UnitTests.CommandTests
+﻿namespace UnitTests.CommandTests
 {
     using Archiver;
     using Archiver.Commands;
+    using Archiver.Compressions;
     using Archiver.InputParser.DataObjects;
     using System.Text;
     using Xunit;
