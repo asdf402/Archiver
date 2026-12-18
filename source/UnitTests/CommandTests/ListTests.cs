@@ -1,8 +1,11 @@
-﻿using System.Text;
-using Xunit;
-
-namespace Archiver.Tests
+﻿namespace UnitTests.CommandTests
 {
+    using Archiver;
+    using Archiver.Commands;
+    using Archiver.InputParser;
+    using Archiver.InputParser.DataObjects;
+    using System.Text;
+
     public class ListTests
     {
         [Fact]

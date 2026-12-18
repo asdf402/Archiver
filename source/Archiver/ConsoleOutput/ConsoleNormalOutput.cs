@@ -1,5 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.ConsoleOutput
 {
+    using Archiver.Commands.DataObjects;
+
     public static class ConsoleNormalOutput
     {
         public static void WriteEmptyLine()

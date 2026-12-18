@@ -1,4 +1,4 @@
-﻿namespace Archiver
+﻿namespace Archiver.Compressions
 {
     public interface ICompression
     {

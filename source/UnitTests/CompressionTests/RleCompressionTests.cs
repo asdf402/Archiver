@@ -1,6 +1,6 @@
-﻿namespace Archiver.Tests
+﻿namespace UnitTests.CompressionTests
 {
-    using System.Text;
+    using Archiver.Compressions;
     using Xunit;
 
     public class RleCompressTests

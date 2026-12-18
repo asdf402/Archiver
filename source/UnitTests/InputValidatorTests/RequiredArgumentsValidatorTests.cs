@@ -1,8 +1,11 @@
-﻿using Archiver;
-using Archiver.Commands;
-
-namespace UnitTests.ValidatorTests
+﻿namespace UnitTests.InputValidatorTests
 {
+    using Archiver.Commands;
+    using Archiver.Commands.DataObjects;
+    using Archiver.Compressions;
+    using Archiver.InputParser.DataObjects;
+    using Archiver.InputValidations;
+
     public class RequiredArgumentsValidatorTests
     {
         private readonly CommandDefaults commandDefaults;

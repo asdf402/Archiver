@@ -1,5 +1,7 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputValidations
 {
+    using Archiver.InputParser.DataObjects;
+
     public class RetryRangeValidator : IValidator
     {
         public bool IsValid(ParsedArguments parsedArguments)

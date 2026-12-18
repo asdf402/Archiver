@@ -1,5 +1,8 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputValidations
 {
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class ValidationService
     {
         private RequiredArgumentsValidator requiredArgumentsValidator;

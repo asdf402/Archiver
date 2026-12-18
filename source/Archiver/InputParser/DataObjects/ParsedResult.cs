@@ -1,4 +1,4 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputParser.DataObjects
 {
     public class ParsedResult
     {

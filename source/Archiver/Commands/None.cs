@@ -1,5 +1,7 @@
 ﻿namespace Archiver.Commands
 {
+    using Archiver.InputParser.DataObjects;
+
     public class None : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)

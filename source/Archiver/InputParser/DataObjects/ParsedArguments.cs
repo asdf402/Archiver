@@ -1,5 +1,8 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputParser.DataObjects
 {
+    using Archiver.Commands;
+    using Archiver.Compressions;
+
     public class ParsedArguments
     {
         public ParsedArguments(

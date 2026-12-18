@@ -1,61 +1,17 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands.DataObjects
 {
     public class MetaInformationPositions
     {
-        public int ArchiveHeaderPosition
-        {
-            get
-            {
-                return 0;
-            }
-        }
+        public const int StartOfMetaInformation = 7;
 
-        public int StartOfMetaInformation
-        {
-            get
-            {
-                return 7;
-            }
-        }
+        public const int CompressTypeFilePosition = 7;
 
-        public int CompressTypeFilePosition
-        {
-            get
-            {
-                return 7;
-            }
-        }
+        public const int CreationDateFilePosition = 11;
 
-        public int CreationDateFilePosition
-        {
-            get
-            {
-                return 11;
-            }
-        }
+        public const int FileAmountFilePosition = 19;
 
-        public int FileAmountFilePosition
-        {
-            get
-            {
-                return 19;
-            }
-        }
+        public const int FilesSizeUncompressedFilePosition = 23;
 
-        public int FilesSizeUncompressedFilePosition
-        {
-            get
-            {
-                return 23;
-            }
-        }
-
-        public int EndOfMetaInformation
-        {
-            get
-            {
-                return 31;
-            }
-        }
+        public const int EndOfMetaInformation = 31;
     }
 }

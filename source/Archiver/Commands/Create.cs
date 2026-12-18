@@ -1,23 +1,22 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.Commands.ReadAndWriteHelper;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class Create : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)
         {
-            Append append = new Append();
-            ArchiveWriter archiveWriter = new ArchiveWriter();
-            MetaInformation metaInformation = new MetaInformation(
-                DateTime.UtcNow,
-                parsedArguments.Compress,
-                0,
-                0);
+            MetaInformation metaInformation = this.CreateNewMetaInformation(parsedArguments);
 
             try
             {
                 FileStream destination = new FileStream(parsedArguments.Destination, FileMode.CreateNew);
                 using (BinaryWriter binaryWriter = new BinaryWriter(destination))
                 {
-                    archiveWriter.WriteMetaInformation(binaryWriter, metaInformation);
+                    new ArchiveWriter().WriteMetaInformation(binaryWriter, metaInformation);
                 }
             }
             catch (IOException)
@@ -25,7 +24,16 @@
                 return new Result(true, ConsoleErrorOutput.WriteCouldNotOpenDestination, parsedArguments.Destination);
             }
 
-            return append.AppendFiles(parsedArguments, metaInformation, new MetaInformationPositions().EndOfMetaInformation);
+            return new Append().AppendFiles(parsedArguments, metaInformation, MetaInformationPositions.EndOfMetaInformation);
+        }
+
+        private MetaInformation CreateNewMetaInformation(ParsedArguments parsedArguments)
+        {
+            return new MetaInformation(
+                DateTime.UtcNow,
+                parsedArguments.Compress,
+                0,
+                0);
         }
     }
 }

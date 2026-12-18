@@ -1,11 +1,15 @@
-﻿namespace Archiver
+﻿namespace Archiver.Commands
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.Commands.ReadAndWriteHelper;
+    using Archiver.ConsoleOutput;
+    using Archiver.InputParser.DataObjects;
+
     public class List : ICommand
     {
         public Result Execute(ParsedArguments parsedArguments)
         {
             ArchiveReader archiveReader = new ArchiveReader();
-            MetaInformationPositions metaInformationPositions = new MetaInformationPositions();
             FileInformation fileInformation;
 
             uint fileAmount;
@@ -16,9 +20,9 @@
                 FileStream source = new FileStream(parsedArguments.Source, FileMode.Open);
                 using (BinaryReader reader = new BinaryReader(source))
                 {
-                    reader.BaseStream.Position = metaInformationPositions.FileAmountFilePosition;
+                    reader.BaseStream.Position = MetaInformationPositions.FileAmountFilePosition;
                     fileAmount = reader.ReadUInt32();
-                    reader.BaseStream.Position = metaInformationPositions.EndOfMetaInformation;
+                    reader.BaseStream.Position = MetaInformationPositions.EndOfMetaInformation;
 
                     ConsoleNormalOutput.WriteEmptyLine();
                     for (uint fileCounter = 0; fileCounter < fileAmount; fileCounter++)

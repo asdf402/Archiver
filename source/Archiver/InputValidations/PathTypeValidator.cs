@@ -1,5 +1,8 @@
-﻿namespace Archiver
+﻿namespace Archiver.InputValidations
 {
+    using Archiver.Commands;
+    using Archiver.InputParser.DataObjects;
+
     public class PathTypeValidator : IValidator
     {
         public bool IsValid(ParsedArguments parsedArguments)

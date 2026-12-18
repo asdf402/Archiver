@@ -1,5 +1,10 @@
 ﻿namespace Archiver
 {
+    using Archiver.Commands;
+    using Archiver.InputParser;
+    using Archiver.InputParser.DataObjects;
+    using Archiver.InputValidations;
+
     public class Application
     {
         private Parser parser;

@@ -1,8 +1,9 @@
-﻿using Archiver;
-using Archiver.Commands;
-
-namespace UnitTests.ValidatorTests
+﻿namespace UnitTests.InputValidatorTests
 {
+    using Archiver.Commands.DataObjects;
+    using Archiver.InputParser.DataObjects;
+    using Archiver.InputValidations;
+
     public class RetryRangeValidatorTests
     {
         private RetryRangeValidator retryRangeValidator;
